@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-103121-926E-DoublyExponentialLowerBoundForThreeUniformRamseyNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6fb78942fe3836a9365ebc7653d775e515424d91e80be067fac5b772a0f18209",
+      "source": {
+        "revision": "f98454b426f473ea1d926d59bf5b270c7c6a4f95",
+        "path": "README.md",
+        "sha256": "f7c6b79f5078491dd083ba4027480571370dc6d369696f3d26b23a377e75d551",
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal",
+          "Richard Rado"
+        ],
+        "locator": "Section 16, printed p. 139 for the definition and p. 140 for the standalone conjecture immediately after 16.4 and before equation (1).",
+        "prior_credit": "Erdős, Hajnal and Rado stated the conjecture in 1965. Erdős restated it in 1981 and credited all three authors. The 1965 paper records the earlier lower bound with a quadratic exponent and the upper bound supplied by Erdős and Rado."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $R_3(n)$ be the least integer $m$ such that every coloring of the three-element subsets of an $m$-element set with two colors contains an $n$-element subset whose three-element subsets all have the same color. Is there an absolute real constant $c>0$ such that $R_3(n)\\ge 2^{2^{cn}}$ for every integer $n\\ge 3$?",
+          "title": "The doubly exponential lower bound conjecture for two-color diagonal three-uniform Ramsey numbers",
+          "value": "The conjecture asks whether the known doubly exponential upper bound has the correct growth scale for triples in two colors. Its resolution would settle the three-uniform case at the base of the general hypergraph Ramsey growth problem."
+        },
+        "zh": {
+          "statement": "记 $R_3(n)$ 为使下述性质成立的最小整数 $m$。将一个 $m$ 元集合的全部三元子集染成两色，任意染法都存在一个 $n$ 元子集，使其所有三元子集同色。是否存在绝对实常数 $c>0$，使每个整数 $n\\ge 3$ 都满足 $R_3(n)\\ge 2^{2^{cn}}$？",
+          "title": "三均匀超图的双色对角拉姆齐数双指数下界猜想",
+          "value": "这个猜想问双色三元组的已知双指数上界是否给出了正确的增长尺度。解答将确定一般超图拉姆齐数增长问题中三均匀情形的量级。"
+        }
+      }
+    }
+  }
 }
