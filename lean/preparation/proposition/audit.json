@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m<n 时任何染法都缺少所需大小的顶点集。m=n=3 时唯一三元子集本身给出所需颜色，故 R₃(3)=3。",
+      "clause": "diagonal-three-uniform-forcing",
+      "conclusion": "erdos564Forces m n 正好表示每个染法都在 m 个顶点上强制一个 n 元单色集。第 16 节的 g(n,3) 取使该谓词成立的最小 m。",
+      "definitions": "Fin m 的有限子集以 Finset 表示，powersetCard 3 只枚举恰好含三个不同顶点的无序子集。Bool 对应原文分拆的两个颜色类。",
+      "dependencies": "第 3.1 节给出普通分拆关系，第 139 页用有限拉姆齐定理确保最小规模存在。任意三元组染法都可在其余有限子集上填同一颜色以延拓，限制回来得到原染法。",
+      "hypotheses": "目标应用这一定义时要求 n≥3，两个颜色类的目标大小均为 n。染法允许只用一种颜色，等价于其中一个颜色类为空。",
+      "nonvacuity": "常值 Bool 函数见证染法类型有元素。n≥3 的候选顶点集包含至少一个三元子集，单色条件必有实际输入。",
+      "quantifiers": "固定 m 与 n 后先全称量化染法，再依次存在量化同色的 n 元顶点集和颜色，最后全称检查该顶点集的每个三元子集。",
+      "scope_and_credit": "对应 Erdős、Hajnal、Rado 1965 年第 16 节 g 的等目标大小、两颜色定义，均匀度取三。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=3 时初段为空，n=N 由尾段处理。n=3 的精确值把统一常数限制为 c≤L/3。若纳入 n=2，则 R₃(2)=2，而正 c 给出的阈值严格大于二。",
+      "clause": "uniform-constant-and-finite-initial-range",
+      "conclusion": "对 n≥N，c≤c₀ 保留尾段下界。对 3≤n<N，cn≤L 给出 B(c,n)≤3≤n≤R₃(n)。反向从 n≥3 的全称式立即得到尾段形式。",
+      "definitions": "设 B(c,n)=2^(2^(cn))，并设 L=log₂(log₂ 3)>0。对固定的正整数 n，实数阈值 B 随 c 递增，且 B(L/n,n)=3。",
+      "dependencies": "R₃(n)≥n 来自基数条件，实指数的单调性使同一缩小常数适用于两段。这个推导不要求额外查表，也不把 16.4 当作双指数下界。",
+      "hypotheses": "若尾段形式存在 c₀>0 和整数 N≥3，使所有 n≥N 满足下界，则取一个固定的 c=min(c₀,L/N)>0。初段仅用 R₃(n)≥n。",
+      "nonvacuity": "L>0 且 N 有限，缩小后的 c 仍严格为正。它只化解有限初段的边界要求，尾段仍须满足同一个正实常数给出的双指数下界。",
+      "quantifiers": "Lean 先存在量化正实数 c，再全称量化满足 n≥3 的自然数 n，因而所有 n 使用同一见证。即使原问按最终成立读取，也可保留这个量词顺序。",
+      "scope_and_credit": "绝对正实常数来自印刷页 140 的原猜想。起点 n=3 和显式缩小常数给出冻结全称写法的边界论证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数阈值处的 m=B 不在小于条件内，故允许 R₃(n)=B。非整数阈值检查所有 m≤⌈B⌉−1，等价于整数 R₃(n)≥⌈B⌉。",
+      "clause": "doubly-exponential-universal-lower-bound",
+      "conclusion": "若 R₃(n)≥B，则 m<B 蕴含 m<R₃(n)，低于最小强制规模。若所有 m<B 均不强制而 R₃(n)<B，取 m=R₃(n) 即得矛盾。",
+      "definitions": "Real.rpow 2 (Real.rpow 2 (c * (n : ℝ))) 是两层以二为底的实数幂。Fin m 的顶点数以自然数 m 给出，比较时转为实数。",
+      "dependencies": "双向等价使用最小强制规模的存在和特征，无需先证明强制谓词对 m 单调。有限染法的限制与延拓保证 Lean 的否定与避开单色 n 元集的陈述相合。",
+      "hypotheses": "对每个域内 n，有限拉姆齐定理保证 R₃(n) 存在并且在该规模强制成功。Lean 仅在 3≤n 且 m 的实数值严格小于阈值时要求强制失败。",
+      "nonvacuity": "B 始终大于二，故 m=2 落入检查范围。对任一固定正 c，B 最终超过 n，届时连 m=n 也落入范围，涉及实际的三元组染法。",
+      "quantifiers": "存在正实数 c，使每个 n≥3 和每个严格低于阈值的自然数 m 都满足 ¬erdos564Forces m n。展开否定后，避开单色集的染法可以依赖 m 和 n。",
+      "scope_and_credit": "印刷页 140 给出的三均匀双指数不等式归于 Erdős、Hajnal、Rado。冻结目标将这一不等式改写为闭合命题，交由后续证明或否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0f03b297943f76f4b9ac3b8c86589b0b21d3224f366af7673a040a2903f75b6",
+  "repository": "lean4human/L4H-20261215-103121-926E-DoublyExponentialLowerBoundForThreeUniformRamseyNumbers",
+  "reviewer_operation": "site-review-LtJWLBxW_39qePKU0RpXzZxf8wWkMfBdLOIMkD-U2_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "EHR65.txt 的第 3.1 节给出普通分拆关系及退化情形，第 16 节印刷页 139 以有限拉姆齐定理定义最小值，并令 g(b,r)=f(b,b,r)。EHR65-p140.png 清楚给出 16.4 后、式（1）前的双指数和 c₃>0，校正文本提取中丢失的上标。原文先陈述 Erdős 的较弱下界，再由 Erdős、Hajnal、Rado 提出三均匀猜想和一般版本。三均匀染色从 b=3 开始具备三元组，原文的绝对常数也允许通过缩小常数从尾段补齐全部 n≥3。冻结稿的题面与登记字段相合，目标的字节摘要与审核坐标相合。1965 年原件足以支持这一对应关系。登记所列 1981 年重述及目录日期的核验状态保留为未知。",
+  "source_digest": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3",
+  "target_id": "proposition"
+}
