@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6fb78942fe3836a9365ebc7653d775e515424d91e80be067fac5b772a0f18209",
-      "source": {
-        "revision": "d2e7074883c1a55cf0131f5983d60ad7aded2f28",
-        "path": "README.md",
-        "sha256": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3",
-        "authors": [
-          "Paul Erdős",
-          "András Hajnal",
-          "Richard Rado"
-        ],
-        "locator": "Section 16, printed p. 139 for the definition and p. 140 for the standalone conjecture immediately after 16.4 and before equation (1).",
-        "prior_credit": "Erdős, Hajnal and Rado stated the conjecture in 1965. Erdős restated it in 1981 and credited all three authors. The 1965 paper records the earlier lower bound with a quadratic exponent and the upper bound supplied by Erdős and Rado."
-      },
       "reading": {
         "en": {
           "statement": "Let $R_3(n)$ be the least integer $m$ such that every coloring of the three-element subsets of an $m$-element set with two colors contains an $n$-element subset whose three-element subsets all have the same color. Is there an absolute real constant $c>0$ such that $R_3(n)\\ge 2^{2^{cn}}$ for every integer $n\\ge 3$?",
@@ -37,7 +23,45 @@
           "title": "三均匀超图的双色对角拉姆齐数双指数下界猜想",
           "value": "这个猜想问双色三元组的已知双指数上界是否给出了正确的增长尺度。解答将确定一般超图拉姆齐数增长问题中三均匀情形的量级。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "R₃(3)=3，故 c≤log₂(log₂ 3)/3。若已知 n≥N 的尾段形式，将 c 缩为 min(c₀, log₂(log₂ 3)/N) 即覆盖有限初段。阈值处恰好相等的 m 由严格小于排除。",
+        "correspondence": {
+          "conclusion": "每个低于 2^(2^(cn)) 的顶点数 m 上都存在避开单色 n 元集的染法。由最小强制规模的定义，这等价于 R₃(n) 至少为该实数阈值。",
+          "correspondence": "原刊的 b 对应 n，均匀度固定为三，两个颜色类的目标大小同为 n。三个证据条目分别对应强制谓词、统一常数和初段、实数下界的全称改写。",
+          "definitions": "R₃(n)=g(n,3) 是使双色三元组单色集条件成立的最小顶点数。Lean 以 Fin m、Bool 和 powersetCard 3 表示有限顶点集、两色和无序三元子集。",
+          "hypotheses": "先选取一个正实常数 c，再任取自然数 n≥3。低于实数阈值的顶点数遍历自然数 m，并按实数比较。",
+          "reviewer": "site-review-LtJWLBxW_39qePKU0RpXzZxf8wWkMfBdLOIMkD-U2_Q",
+          "scope": "以第 16 节独立写出的三均匀双色原问为对象。一般均匀度的式（1）、16.4 的已知下界及 Lemma 6 属于原文背景。",
+          "source_statement": "印刷页 139 第 16 节定义 g(b,r)=f(b,b,r)。印刷页 140 在 16.4 后、式（1）前单列 g(b,3) ≥ 2^(2^(c₃b))，其中 c₃ 是绝对正实常数。"
+        },
+        "dependencies": "原文第 3.1 节的普通分拆关系和第 16 节的有限拉姆齐数定义提供解释。等价性只用有限拉姆齐定理给出的最小值存在、有限染法的延拓与实指数的单调性。Lean 陈述经静态核读。",
+        "domains": "顶点数 m 和目标规模 n 使用自然数，参与猜想的 n 从三开始。常数 c 和双指数阈值取实数。染法的每个输入三元组由三个不同顶点构成。",
+        "evidence": {
+          "audit_sha256": "a4e96fe3b034bdaa7da1e7416e438e063907a6f59325e120e7fc40c4d95507a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0f03b297943f76f4b9ac3b8c86589b0b21d3224f366af7673a040a2903f75b6"
+        },
+        "nonvacuity": "域内每个 n 的实数阈值都大于二，因而 m=2 总能进入量词。对固定的 c>0，阈值最终超过 n，也会进入 m≥n 的实质染色情形。",
+        "preparer": "site-publication-d2e7074883c1a55cf0131f5983d60ad7aded2f28",
+        "reviewer": "site-review-LtJWLBxW_39qePKU0RpXzZxf8wWkMfBdLOIMkD-U2_Q",
+        "source_sha256": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3",
+        "target_digest": "6fb78942fe3836a9365ebc7653d775e515424d91e80be067fac5b772a0f18209"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal",
+          "Richard Rado"
+        ],
+        "locator": "Section 16, printed p. 139 for the definition and p. 140 for the standalone conjecture immediately after 16.4 and before equation (1).",
+        "path": "README.md",
+        "prior_credit": "Erdős, Hajnal and Rado stated the conjecture in 1965. Erdős restated it in 1981 and credited all three authors. The 1965 paper records the earlier lower bound with a quadratic exponent and the upper bound supplied by Erdős and Rado.",
+        "revision": "d2e7074883c1a55cf0131f5983d60ad7aded2f28",
+        "sha256": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3"
+      },
+      "state": "ready",
+      "target_digest": "6fb78942fe3836a9365ebc7653d775e515424d91e80be067fac5b772a0f18209"
     }
   }
 }

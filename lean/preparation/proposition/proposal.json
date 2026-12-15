@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R_3(n)$ be the least integer $m$ such that every coloring of the three-element subsets of an $m$-element set with two colors contains an $n$-element subset whose three-element subsets all have the same color.",
+      "id": "diagonal-three-uniform-forcing",
+      "lean_fragment": "private def erdos564Forces (m n : ℕ) : Prop :=\n  ∀ color : Finset (Fin m) → Bool,\n    ∃ vertices : Finset (Fin m), vertices.card = n ∧\n      ∃ shade : Bool, ∀ triple ∈ vertices.powersetCard 3, color triple = shade",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $n$ is at least $3$. The two colors are available to color every unordered triple of distinct vertices. The same constant $c>0$ must work for every $n$. Both powers are real powers to base $2$.",
+      "id": "uniform-constant-and-finite-initial-range",
+      "lean_fragment": "  ∃ c : ℝ, 0 < c ∧\n    ∀ n : ℕ, 3 ≤ n →\n      ∀ m : ℕ, (m : ℝ) < Real.rpow 2 (Real.rpow 2 (c * (n : ℝ))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an absolute real constant $c>0$ such that $R_3(n)\\ge 2^{2^{cn}}$ for every integer $n\\ge 3$?",
+      "id": "doubly-exponential-universal-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ n : ℕ, 3 ≤ n →\n      ∀ m : ℕ, (m : ℝ) < Real.rpow 2 (Real.rpow 2 (c * (n : ℝ))) →\n        ¬ erdos564Forces m n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2e7074883c1a55cf0131f5983d60ad7aded2f28",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target uses one positive real constant for every target size of at least three. It expresses the lower bound by requiring a coloring that avoids the desired monochromatic set at every vertex count below the doubly exponential threshold.",
+      "credit": "Paul Erdős, András Hajnal, and Richard Rado posed the conjecture in Section 16 on printed page 140 of their 1965 paper Partition relations for cardinal numbers. The paper credits Erdős with the earlier lower bound having a quadratic exponent and Erdős and Rado with the upper estimate.",
+      "motivation": "A doubly exponential upper bound was already known for the diagonal Ramsey numbers of triples in two colors. The conjecture asks whether a lower bound holds on the same growth scale.",
+      "statement": "Let $R_3(n)$ be the least integer $m$ such that every coloring of the three-element subsets of an $m$-element set with two colors contains an $n$-element subset whose three-element subsets all have the same color. Is there an absolute real constant $c>0$ such that $R_3(n)\\ge 2^{2^{cn}}$ for every integer $n\\ge 3$?",
+      "title": "The doubly exponential lower bound conjecture for two-color diagonal three-uniform Ramsey numbers"
+    },
+    "zh": {
+      "contribution": "冻结目标用同一个正实常数处理所有至少为三的目标规模。它把下界写成对每个低于双指数阈值的顶点数，都存在一种染法避开所求的单色子集。",
+      "credit": "Paul Erdős、András Hajnal 和 Richard Rado 在 1965 年合著论文第 16 节的印刷页 140 提出这个猜想。论文将此前指数为二次式的下界归于 Erdős，将上界归于 Erdős 和 Rado。",
+      "motivation": "双色三元组的对角拉姆齐数已有双指数上界。这个猜想问是否存在同一增长尺度的下界。",
+      "statement": "记 $R_3(n)$ 为使下述性质成立的最小整数 $m$。将一个 $m$ 元集合的全部三元子集染成两色，任意染法都存在一个 $n$ 元子集，使其所有三元子集同色。是否存在绝对实常数 $c>0$，使每个整数 $n\\ge 3$ 都满足 $R_3(n)\\ge 2^{2^{cn}}$？",
+      "title": "三均匀超图的双色对角拉姆齐数双指数下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-103121-926E-DoublyExponentialLowerBoundForThreeUniformRamseyNumbers",
+  "review_scope": {
+    "boundary_cases": "R₃(3)=3，故 c≤log₂(log₂ 3)/3。若已知 n≥N 的尾段形式，将 c 缩为 min(c₀, log₂(log₂ 3)/N) 即覆盖有限初段。阈值处恰好相等的 m 由严格小于排除。",
+    "correspondence": {
+      "conclusion": "每个低于 2^(2^(cn)) 的顶点数 m 上都存在避开单色 n 元集的染法。由最小强制规模的定义，这等价于 R₃(n) 至少为该实数阈值。",
+      "correspondence": "原刊的 b 对应 n，均匀度固定为三，两个颜色类的目标大小同为 n。三个证据条目分别对应强制谓词、统一常数和初段、实数下界的全称改写。",
+      "definitions": "R₃(n)=g(n,3) 是使双色三元组单色集条件成立的最小顶点数。Lean 以 Fin m、Bool 和 powersetCard 3 表示有限顶点集、两色和无序三元子集。",
+      "hypotheses": "先选取一个正实常数 c，再任取自然数 n≥3。低于实数阈值的顶点数遍历自然数 m，并按实数比较。",
+      "reviewer": "site-review-LtJWLBxW_39qePKU0RpXzZxf8wWkMfBdLOIMkD-U2_Q",
+      "scope": "以第 16 节独立写出的三均匀双色原问为对象。一般均匀度的式（1）、16.4 的已知下界及 Lemma 6 属于原文背景。",
+      "source_statement": "印刷页 139 第 16 节定义 g(b,r)=f(b,b,r)。印刷页 140 在 16.4 后、式（1）前单列 g(b,3) ≥ 2^(2^(c₃b))，其中 c₃ 是绝对正实常数。"
+    },
+    "dependencies": "原文第 3.1 节的普通分拆关系和第 16 节的有限拉姆齐数定义提供解释。等价性只用有限拉姆齐定理给出的最小值存在、有限染法的延拓与实指数的单调性。Lean 陈述经静态核读。",
+    "domains": "顶点数 m 和目标规模 n 使用自然数，参与猜想的 n 从三开始。常数 c 和双指数阈值取实数。染法的每个输入三元组由三个不同顶点构成。",
+    "nonvacuity": "域内每个 n 的实数阈值都大于二，因而 m=2 总能进入量词。对固定的 c>0，阈值最终超过 n，也会进入 m≥n 的实质染色情形。",
+    "preparer": "site-publication-d2e7074883c1a55cf0131f5983d60ad7aded2f28",
+    "reviewer": "site-review-LtJWLBxW_39qePKU0RpXzZxf8wWkMfBdLOIMkD-U2_Q",
+    "source_sha256": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3",
+    "target_digest": "6fb78942fe3836a9365ebc7653d775e515424d91e80be067fac5b772a0f18209"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Hajnal",
+      "Richard Rado"
+    ],
+    "locator": "Section 16, printed p. 139 for the definition and p. 140 for the standalone conjecture immediately after 16.4 and before equation (1).",
+    "path": "README.md",
+    "prior_credit": "Erdős, Hajnal and Rado stated the conjecture in 1965. Erdős restated it in 1981 and credited all three authors. The 1965 paper records the earlier lower bound with a quadratic exponent and the upper bound supplied by Erdős and Rado.",
+    "revision": "d2e7074883c1a55cf0131f5983d60ad7aded2f28",
+    "sha256": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3"
+  },
+  "source_digest": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3",
+  "sources": {
+    "README.md": {
+      "sha256": "9478dcb9948d601cdc7af7e725d7580b0cdb6218e19195b6060019242d277da3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Every two-coloring of triples on `m` vertices has a monochromatic `n`-set. -/\nprivate def erdos564Forces (m n : ℕ) : Prop :=\n  ∀ color : Finset (Fin m) → Bool,\n    ∃ vertices : Finset (Fin m), vertices.card = n ∧\n      ∃ shade : Bool, ∀ triple ∈ vertices.powersetCard 3, color triple = shade\n\n/-- The doubly exponential lower-bound conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ n : ℕ, 3 ≤ n →\n      ∀ m : ℕ, (m : ℝ) < Real.rpow 2 (Real.rpow 2 (c * (n : ℝ))) →\n        ¬ erdos564Forces m n\n",
+    "state": "preparing",
+    "target_digest": "6fb78942fe3836a9365ebc7653d775e515424d91e80be067fac5b772a0f18209"
+  },
+  "target_id": "proposition"
+}
